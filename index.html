@@ -3,106 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JamBerry Bop – Privacy Policy</title>
+<title>JamBerry Bop – a block puzzle where every block is music</title>
+<meta name="description" content="JamBerry Bop is a block puzzle game for Android where every block is a musical phrase. Clear lines to build a song, paint loops in Jam, grow your own chord progressions, and jam with a friend online.">
+<meta property="og:title" content="JamBerry Bop">
+<meta property="og:description" content="A block puzzle where every block is music. Coming soon to Google Play.">
+<meta property="og:image" content="https://jamberrybop.app/assets/logo.webp">
+<meta name="theme-color" content="#1b0f3d">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6;
-         max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #222; background: #fff; }
-  header { background: linear-gradient(#5a2a92, #1b0f3d); color: #fff; border-radius: 16px;
-           padding: 24px 28px; margin-bottom: 28px; }
-  header h1 { margin: 0 0 4px; font-size: 1.8em; }
-  header p { margin: 0; opacity: .85; }
-  h2 { color: #5a2a92; margin-top: 2em; font-size: 1.25em; }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
-  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f4effa; }
-  .short { background: #f4effa; border-left: 4px solid #5a2a92; padding: 12px 16px; border-radius: 6px; }
-  a { color: #5a2a92; }
+  @font-face { font-family: "Fredoka"; src: url("assets/Fredoka-Variable.ttf") format("truetype");
+               font-weight: 300 700; font-display: swap; }
+  :root { --ink: #1b0f3d; --panel: rgba(255,255,255,.07); --line: rgba(255,255,255,.14);
+          --pink: #ff4f8b; --blue: #4d8cff; --purple: #a55cff; --green: #2fd1a0; --gold: #ffc23a;
+          --text: #fff; --dim: rgba(255,255,255,.72); }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); }
+  body { margin: 0; color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: radial-gradient(1200px 700px at 50% -10%, #6a2fb0 0%, #3a1a78 38%, var(--ink) 75%) no-repeat, var(--ink); }
+  h1, h2, h3, .pill, .badge { font-family: "Fredoka", system-ui, sans-serif; }
+  a { color: #ffd2e4; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero { text-align: center; padding: 36px 0 24px; }
+  .hero img.logo { width: min(560px, 92vw); height: auto; filter: drop-shadow(0 12px 30px rgba(0,0,0,.45)); }
+  .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hero .tagline { font-family: "Fredoka", sans-serif; font-size: clamp(1.4em, 3.6vw, 2em); font-weight: 600;
+                   margin: 4px 0 8px; }
+  .hero .sub { color: var(--dim); max-width: 620px; margin: 0 auto 22px; }
+  .badge { display: inline-block; padding: 12px 26px; border-radius: 999px; font-size: 1.15em; font-weight: 600;
+           background: linear-gradient(#ff79a8, var(--pink)); color: #fff; text-decoration: none;
+           box-shadow: 0 8px 24px rgba(255,79,139,.35); }
+  .badge small { display: block; font-size: .7em; font-weight: 500; opacity: .9; }
+
+  .shots { display: flex; gap: 18px; overflow-x: auto; padding: 18px 4px 26px; scroll-snap-type: x mandatory;
+           justify-content: safe center; }
+  .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: center; text-align: center; }
+  .shots img { width: 200px; height: auto; border-radius: 22px; border: 2px solid var(--line);
+               box-shadow: 0 14px 34px rgba(0,0,0,.45); display: block; }
+  .shots figcaption { color: var(--dim); font-size: .9em; margin-top: 8px; }
+
+  section { padding: 26px 0; }
+  section > h2 { text-align: center; font-size: 1.8em; margin: 0 0 18px; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.3em; display: flex; align-items: center; gap: 10px; }
+  .card p { margin: 0; color: var(--dim); }
+  .dot { width: 16px; height: 16px; border-radius: 5px; flex: 0 0 auto;
+         box-shadow: inset 0 -3px 0 rgba(0,0,0,.2), inset 0 3px 0 rgba(255,255,255,.35); }
+
+  .how { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+  .how ul { margin: 0; padding-left: 1.2em; }
+  .how li { margin: 6px 0; }
+  .how .mascot { text-align: center; }
+  .how .mascot img { width: 220px; max-width: 70%; height: auto; }
+  @media (max-width: 720px) { .how { grid-template-columns: 1fr; } }
+
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
+  .facts .card { padding: 16px 18px; }
+  .facts strong { display: block; font-family: "Fredoka", sans-serif; font-size: 1.1em; margin-bottom: 2px; }
+
+  footer { text-align: center; color: var(--dim); padding: 30px 0 46px; font-size: .95em; }
+  footer nav a { margin: 0 10px; }
 </style>
 </head>
 <body>
-<header>
-  <h1>JamBerry Bop – Privacy Policy</h1>
-  <p>Effective date: December 27, 2026</p>
+<header class="hero wrap">
+  <h1>JamBerry Bop</h1>
+  <img class="logo" src="assets/logo.webp" width="720" height="360" alt="JamBerry Bop">
+  <p class="tagline">A block puzzle where every block is music.</p>
+  <p class="sub">Drop candy-coloured blocks onto a board that is also a loop. Every block plays a
+  little musical phrase, so as you clear lines you're building a song: drums, bass, chords and
+  melody, always in tune with each other.</p>
+  <span class="badge">Coming soon to Google Play<small>Android · free, with optional tips</small></span>
 </header>
 
-<p class="short"><strong>The short version:</strong> JamBerry Bop has no accounts and no servers of its own.
-Your scores, settings and songs stay on your device. The game shows ads from Google AdMob, and
-Google's ad technology collects some device data to show those ads. Players under 13 get
-child-directed ads only, with no personalized advertising.</p>
+<div class="shots wrap" aria-label="Screenshots">
+  <figure><img src="assets/shot_blocks.webp" width="360" height="640" alt="Blocks mode: a board of coloured blocks with three new pieces to place"><figcaption>Blocks</figcaption></figure>
+  <figure><img src="assets/shot_cascade.webp" width="360" height="640" alt="Cascade mode: a piece falling toward a row of blocks"><figcaption>Cascade</figcaption></figure>
+  <figure><img src="assets/shot_jam.webp" width="360" height="640" alt="Jam mode: a loop painted with drums, bass, chords and melody"><figcaption>Jam</figcaption></figure>
+  <figure><img src="assets/shot_together.webp" width="360" height="640" alt="Jamming together: a partner's notes outlined in blue, with emoji buttons"><figcaption>Jam together</figcaption></figure>
+  <figure><img src="assets/shot_garden.webp" width="360" height="640" alt="The Chord Garden: four berries, one chord per bar"><figcaption>Chord Garden</figcaption></figure>
+</div>
 
-<h2>Who we are</h2>
-<p>JamBerry Bop ("the game", "we") is a music puzzle game for Android. This policy explains what
-information the game handles and why. If you have a question, contact us at
-<a href="mailto:ty.psn.user@gmail.com">ty.psn.user@gmail.com</a>.</p>
+<section class="wrap">
+  <h2>Ways to play</h2>
+  <div class="modes">
+    <div class="card"><h3><span class="dot" style="background:var(--pink)"></span>Blocks</h3>
+      <p>Place pieces on the board and clear rows and columns. The board loops like a music
+      sequencer: left to right is one bar, higher squares play higher notes.</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--blue)"></span>Cascade</h3>
+      <p>Pieces fall in time with the beat. Drag, tap to rotate and flick to drop, and keep the
+      song going as the tempo picks up.</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--purple)"></span>Jam</h3>
+      <p>No score, no game over: paint notes straight onto the loop and pick the sounds. Save the
+      loops you like and export them as audio or MIDI.</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--green)"></span>Jam together</h3>
+      <p>Make music with someone else on one shared loop, with a friend using a room code or with
+      another player online. No chat: the music does the talking, plus a few emojis.</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--gold)"></span>Chord Garden</h3>
+      <p>Plant berries to grow your own chord progressions, choose a key and a groove, then play
+      any mode over your own song. Some berries have to be discovered first.</p></div>
+  </div>
+</section>
 
-<h2>Information the game keeps on your device</h2>
-<p>The game saves the following <strong>only on your device</strong>. We never receive it:</p>
-<ul>
-  <li>Your settings and high scores.</li>
-  <li>The birth year you enter when the game first starts (see "Children" below).</li>
-  <li>Songs you record or export. They are saved on your device, and you can choose to share
-      them with other apps using your phone's share menu.</li>
-  <li>Whether you have sent a tip (so ads stay switched off).</li>
-</ul>
-<p>Uninstalling the game deletes all of this.</p>
+<section class="wrap how">
+  <div>
+    <h2 style="text-align:left">Music you can't get wrong</h2>
+    <ul>
+      <li>Every note comes from the chord that's playing, so whatever you build sounds good.</li>
+      <li>Five instruments with three sounds each, from kick drums to flutes.</li>
+      <li>A live band plays your progressions, with a Bop Bubble to pop now and then.</li>
+      <li>Record your songs, keep them in My Songs, and share them as audio or MIDI.</li>
+    </ul>
+  </div>
+  <div class="mascot"><img src="assets/mascot.webp" width="280" height="252" alt="The JamBerry Bop mascot, a cheerful berry"></div>
+</section>
 
-<h2>Advertising (Google AdMob)</h2>
-<p>The game is free and supported by ads from Google AdMob. To show ads, measure them and prevent
-fraud, Google's ad software in the game automatically collects and shares with Google:</p>
-<table>
-  <tr><th>Data</th><th>What it is</th></tr>
-  <tr><td>IP address / approximate location</td><td>Your device's IP address, which can be used to estimate a general location (not precise GPS location).</td></tr>
-  <tr><td>App interactions</td><td>For example, app launches, taps and ad views.</td></tr>
-  <tr><td>Diagnostics</td><td>Crash logs and performance information about the app and the ad software.</td></tr>
-  <tr><td>Device identifiers</td><td>Your Android advertising ID and app set ID.</td></tr>
-</table>
-<p>This data is used for advertising, analytics and fraud prevention, and is encrypted in transit.
-It is collected and handled by Google, not by us. See
-<a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>
-and <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
-<p><strong>Your choices:</strong> you can reset or delete your advertising ID at any time in your
-Android settings (Settings &gt; Privacy &gt; Ads, or Settings &gt; Google &gt; Ads). If you are in
-the European Economic Area, the UK or Switzerland, the game asks for your consent before personalized
-ads are shown, and you can choose non-personalized ads instead. Sending any tip turns ads off
-completely.</p>
+<section class="wrap">
+  <h2>Good to know</h2>
+  <div class="facts">
+    <div class="card"><strong>Made for everyone</strong>Kids included: younger players only see
+      child-safe, non-personalised ads.</div>
+    <div class="card"><strong>Free to play</strong>Supported by a few ads between rounds. Any tip
+      turns ads off for good.</div>
+    <div class="card"><strong>No sign-up</strong>No accounts, names or emails. Your songs stay on
+      your phone.</div>
+    <div class="card"><strong>Your privacy</strong>Read exactly what the game does and doesn't
+      collect in the <a href="privacy/">privacy policy</a>.</div>
+  </div>
+</section>
 
-<h2>Children</h2>
-<p>JamBerry Bop is made for everyone, including children. When the game first starts it asks for
-the player's birth year. The birth year is stored only on the device and is used only to choose
-what kind of ads to show. For players under 13 (or when no birth year has been entered yet):</p>
-<ul>
-  <li>Ad requests are marked as child-directed and under the age of consent, following the
-      Children's Online Privacy Protection Act (COPPA) and Google Play's Families policy.</li>
-  <li>Ads are non-personalized and limited to content rated suitable for general audiences (G).</li>
-  <li>No consent form is shown, and no personalized advertising takes place.</li>
-</ul>
-<p>We do not knowingly collect personal information from children. The game has no chat, no
-accounts and no way for players to contact each other. If you are a parent or guardian and have a
-question, contact us at <a href="mailto:ty.psn.user@gmail.com">ty.psn.user@gmail.com</a>.</p>
-
-<h2>Tips (in-app purchases)</h2>
-<p>Tips are optional one-time purchases made through Google Play. Google processes the payment
-under the <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice">Google Payments Privacy Notice</a>.
-We never see your payment details. The game only learns that a tip succeeded so it can say thank
-you and switch ads off.</p>
-
-<h2>What we don't do</h2>
-<ul>
-  <li>We don't ask for your name, email, contacts, photos or precise location.</li>
-  <li>We don't run our own analytics or tracking.</li>
-  <li>We don't sell personal information.</li>
-</ul>
-
-<h2>Deleting your data</h2>
-<p>Everything the game saves is on your device and is removed when you uninstall it. Ad-related
-data is held by Google; you can reset or delete your advertising ID in Android settings, and manage
-your Google data at <a href="https://myaccount.google.com/">myaccount.google.com</a>.</p>
-
-<h2>Changes to this policy</h2>
-<p>If the game starts handling information differently, we will update this page and the
-effective date above.</p>
-
-<h2>Contact</h2>
-<p><a href="mailto:ty.psn.user@gmail.com">ty.psn.user@gmail.com</a></p>
+<footer class="wrap">
+  <nav><a href="privacy/">Privacy policy</a> <a href="mailto:ty.psn.user@gmail.com">Contact</a></nav>
+  <p>© 2026 JamBerry Bop. Text font: Fredoka (<a href="assets/OFL.txt">SIL Open Font License</a>).</p>
+</footer>
 </body>
 </html>
