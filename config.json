@@ -1,0 +1,7 @@
+{
+  "ads": {
+    "interstitial_every": 3,
+    "min_gap_s": 180,
+    "interstitials": true
+  }
+}
