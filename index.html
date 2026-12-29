@@ -62,6 +62,7 @@
   .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
   .facts .card { padding: 16px 18px; }
+  .facts .wide { grid-column: 1 / -1; }
   .facts strong { display: block; font-family: "Fredoka", sans-serif; font-size: 1.1em; margin-bottom: 2px; }
 
   footer { text-align: center; color: var(--dim); padding: 30px 0 46px; font-size: .95em; }
@@ -132,6 +133,12 @@
       your phone.</div>
     <div class="card"><strong>Your privacy</strong>Read exactly what the game does and doesn't
       collect in the <a href="privacy/">privacy policy</a>.</div>
+    <div class="card wide" id="your-songs"><strong>Your songs are yours</strong>Everything you make and export,
+      the MIDI and the audio, belongs to you. Share it, remix it, put it in a video or release it, even for money,
+      with no royalties to pay and no credit needed. That includes the backing band and sounds in your song: you
+      get a free, permanent licence to use them as part of your music. The one thing you can't do is take the
+      game's own sounds out and sell or share them on their own, like a sample pack. Made a song with someone in
+      an online jam? You can each use it in all the same ways.</div>
   </div>
 </section>
 
