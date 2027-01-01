@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide – JamBerry Bop</title>
+<meta name="description" content="How to play JamBerry Bop: Blocks, Cascade, Jam, the Chord Garden, saving and sharing songs, jamming online, and help for grown-ups.">
+<meta property="og:title" content="JamBerry Bop user guide">
+<meta property="og:description" content="How to play, make loops, grow chords, save songs and jam with a friend.">
+<meta property="og:image" content="https://jamberrybop.app/assets/logo.webp">
+<meta name="theme-color" content="#1b0f3d">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<style>
+  @font-face { font-family: "Fredoka"; src: url("../assets/Fredoka-Variable.ttf") format("truetype");
+               font-weight: 300 700; font-display: swap; }
+  :root { --ink: #1b0f3d; --panel: rgba(255,255,255,.07); --line: rgba(255,255,255,.14);
+          --pink: #ff4f8b; --blue: #4d8cff; --purple: #a55cff; --green: #2fd1a0; --gold: #ffc23a;
+          --text: #fff; --dim: rgba(255,255,255,.78); }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: radial-gradient(1200px 700px at 50% -80px, #6a2fb0 0%, #3a1a78 38%, var(--ink) 75%) no-repeat, var(--ink); }
+  h1, h2, h3, summary, .toc, .watch, .tag { font-family: "Fredoka", system-ui, sans-serif; }
+  a { color: #ffd2e4; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header.wrap { padding-top: 22px; padding-bottom: 10px; }
+  header .home { display: inline-block; }
+  header .home img { width: 170px; height: auto; display: block; }
+  h1 { font-size: clamp(2em, 6vw, 2.8em); line-height: 1.15; margin: 14px 0 6px; }
+  .lead { color: var(--dim); max-width: 640px; margin: 0 0 18px; }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 44px; align-items: start; }
+  .toc { position: sticky; top: 20px; font-size: 1.02em; }
+  .toc ul { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0; }
+  .toc a { display: block; padding: 5px 0; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .toc { position: static; }
+    .toc ul { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toc a { padding: 7px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+  }
+
+  section { padding: 14px 0 30px; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-size: 1.8em; line-height: 1.2; margin: 14px 0 8px; }
+  h3 { font-size: 1.25em; line-height: 1.3; margin: 26px 0 6px; scroll-margin-top: 12px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 30px; align-items: start; }
+  figure { margin: 8px 0 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 20px; border: 2px solid var(--line); }
+  figcaption { color: var(--dim); font-size: .9em; margin-top: 8px; text-align: center; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 230px)); gap: 20px; margin-top: 14px; }
+  @media (max-width: 620px) { .split { grid-template-columns: minmax(0, 1fr); } .split figure { max-width: 250px; margin: 8px auto 0; } }
+
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { padding: 9px 12px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--dim); }
+  td:first-child { font-weight: 600; }
+  td:has(> .dot) { white-space: nowrap; }
+  .dot { display: inline-block; width: 15px; height: 15px; border-radius: 5px; margin-right: 9px; vertical-align: -2px;
+         box-shadow: inset 0 -3px 0 rgba(0,0,0,.2), inset 0 3px 0 rgba(255,255,255,.35); }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1; padding: 5px 9px; border-radius: 999px;
+         vertical-align: middle; white-space: nowrap; }
+  .tag.next { background: var(--green); color: #06291f; }
+  .tag.pro { background: var(--gold); color: #3a1d56; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 18px; margin: 14px 0; }
+  .watch { display: inline-block; margin: 6px 0 10px; padding: 10px 20px; border: 0; border-radius: 999px; cursor: pointer;
+           font-size: 1.05em; font-weight: 600; color: #fff; background: #d92b6a; }
+  .player { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; display: block; margin: 8px 0 14px; background: #000; }
+  details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  summary { cursor: pointer; font-size: 1.1em; padding: 9px 0; }
+  details p { margin: 0 0 12px; color: var(--dim); }
+
+  footer { text-align: center; color: var(--dim); padding: 26px 0 46px; font-size: .95em; }
+  footer nav a { margin: 0 10px; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="home" href="../"><img src="../assets/logo.webp" width="1120" height="598" alt="JamBerry Bop home"></a>
+  <h1>User guide</h1>
+  <p class="lead">New here? Read <a href="#start">Start here</a>, then the mode you want to play. You don't need to
+  know any music: the game keeps every note in tune.</p>
+</header>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="Guide sections">
+  <ul>
+    <li><a href="#start">Start here</a></li>
+    <li><a href="#music">How the music works</a></li>
+    <li><a href="#blocks">Blocks</a></li>
+    <li><a href="#cascade">Cascade</a></li>
+    <li><a href="#scoring">Scoring</a></li>
+    <li><a href="#bubbles">Bop Bubbles</a></li>
+    <li><a href="#jam">Jam</a></li>
+    <li><a href="#song">Build a whole song</a></li>
+    <li><a href="#garden">Chord Garden</a></li>
+    <li><a href="#saving">Save and share</a></li>
+    <li><a href="#together">Jam together</a></li>
+    <li><a href="#grownups">For grown-ups</a></li>
+    <li><a href="#settings">Settings, ads and tips</a></li>
+    <li><a href="#help">Help</a></li>
+  </ul>
+</nav>
+
+<main>
+<p class="note"><span class="tag next">Next update</span> marks things that aren't in version 0.7 yet.
+<span class="tag pro">Pro</span> marks extras for JamBerry Pro, which isn't out yet.</p>
+
+<section id="start">
+  <h2>Start here</h2>
+  <div class="video" data-video="start"></div>
+  <div class="split">
+    <div>
+      <ol>
+        <li>The first time you open the game, it asks what year you were born. It uses this to choose the right ads and
+          online settings, and the answer stays on your phone.</li>
+        <li>Tap a mode: <strong>Blocks</strong>, <strong>Cascade</strong> or <strong>Jam</strong>.</li>
+        <li>Tap <strong>Play</strong>.</li>
+      </ol>
+      <p>Not sure which one? Blocks has no time limit, so it's the easiest first game. Cascade is faster. Jam has no score
+      and can't be lost: you just make music.</p>
+      <p>Under the modes you can choose the song. In Blocks and Cascade, <strong>Random</strong> picks a different one
+      each round.</p>
+      <p>Tips pop up the first time you meet something new, so you can learn as you play.</p>
+    </div>
+    <figure><img src="../assets/guide/title.webp" width="480" height="853" alt="The title screen, with Play, the three modes, the music style switch and My Songs"><figcaption>The title screen</figcaption></figure>
+  </div>
+</section>
+
+<section id="music">
+  <h2>How the music works</h2>
+  <div class="video" data-video="music"></div>
+  <p>The board is a loop. A marker sweeps across it from left to right, and each block plays when the marker
+  reaches it. Blocks higher up play higher notes.</p>
+  <p>The colour of a block is its instrument:</p>
+  <div class="scroll"><table>
+    <tr><th>Colour</th><th>What it does</th></tr>
+    <tr><td><span class="dot" style="background:var(--pink)"></span>Drums</td><td>Keeps the beat. High rows are hi-hats, middle rows are snares and the bottom rows are kicks.</td></tr>
+    <tr><td><span class="dot" style="background:var(--blue)"></span>Bass</td><td>The low notes under everything.</td></tr>
+    <tr><td><span class="dot" style="background:var(--purple)"></span>Chords</td><td>Sets the mood.</td></tr>
+    <tr><td><span class="dot" style="background:var(--green)"></span>Arp</td><td>Quick, bubbly notes.</td></tr>
+    <tr><td><span class="dot" style="background:var(--gold)"></span>Lead</td><td>The tune you hum.</td></tr>
+  </table></div>
+  <p>A circle or diamond in a block's corner means the same instrument with a different sound. The shape of a block tells you
+  how its note plays:</p>
+  <ul>
+    <li><strong>Small block:</strong> a short note.</li>
+    <li><strong>White stripe:</strong> a held note that rings on.</li>
+    <li><strong>Joined by a rope:</strong> a slide, one note that glides up and down. <span class="tag next">Next update</span></li>
+    <li><strong>Dots:</strong> quick repeated hits, one for each dot. <span class="tag next">Next update</span></li>
+  </ul>
+  <h3>Sequencer or Layers?</h3>
+  <p>This switch on the title screen changes the music in Blocks and Cascade. With <strong>Sequencer</strong>, you hear the
+  blocks on the board. With <strong>Layers</strong>, each colour brings in part of a ready-made song, and five or more blocks
+  of a colour make that part busier.</p>
+</section>
+
+<section id="blocks">
+  <h2>Blocks</h2>
+  <div class="video" data-video="blocks"></div>
+  <div class="split">
+    <div>
+      <ol>
+        <li>Drag one of the three pieces onto the board. It floats above your finger so you can see where it will land.</li>
+        <li>Tap a piece in the tray to turn it.</li>
+        <li>Fill a whole row or column to clear it.</li>
+        <li>Use all three pieces to get three more.</li>
+      </ol>
+      <p>The song ends when none of your pieces fits <em>the way it's turned now</em>. When space gets tight, turn pieces
+      early, and don't turn your last piece into a shape that won't fit.</p>
+      <p>Want to stop sooner? Tap <strong>End song</strong> at the top. You can still save what you made.</p>
+    </div>
+    <figure><img src="../assets/guide/blocks.webp" width="480" height="853" loading="lazy" alt="Blocks: an 8 by 8 board of coloured blocks with three pieces waiting underneath"><figcaption>Blocks</figcaption></figure>
+  </div>
+</section>
+
+<section id="cascade">
+  <h2>Cascade</h2>
+  <div class="video" data-video="cascade"></div>
+  <div class="split">
+    <div>
+      <p>One piece at a time falls in time with the beat.</p>
+      <ul>
+        <li><strong>Drag left or right</strong> to move it.</li>
+        <li><strong>Tap</strong> to turn it.</li>
+        <li><strong>Drag down</strong> to lower it, or <strong>flick down</strong> to drop it.</li>
+      </ul>
+      <p>Fill a whole row to clear it, and everything above drops down. Columns don't clear in Cascade.</p>
+      <p>You go up a level after 6 to 12 lines, and pieces fall faster until level 6. The song ends when a new piece has no
+      room at the top.</p>
+      <p>The faded piece shows where yours will land. Turn it off with the <strong>Guide</strong> switch beside the board.</p>
+    </div>
+    <figure><img src="../assets/guide/cascade.webp" width="480" height="853" loading="lazy" alt="Cascade: a piece falling toward a stack, with the next piece, level and Guide switch at the side"><figcaption>Cascade</figcaption></figure>
+  </div>
+</section>
+
+<section id="scoring">
+  <h2>Scoring</h2>
+  <p>Points work the same way in Blocks and Cascade.</p>
+  <div class="scroll"><table>
+    <tr><th>Do this</th><th>Get this</th></tr>
+    <tr><td>Place a piece</td><td>1 point for each block</td></tr>
+    <tr><td>Place it right on the beat</td><td>Double those points (in Cascade, flick it down on the beat)</td></tr>
+    <tr><td>Flick a piece down in Cascade</td><td>2 points for each row it drops</td></tr>
+    <tr><td>Clear lines</td><td>1 line is 10 points, 2 together are 40, 3 together are 90</td></tr>
+    <tr><td>Keep a combo going</td><td>Line points times your combo</td></tr>
+    <tr><td>Solo: a line of one colour</td><td>50 extra</td></tr>
+    <tr><td>Full band: a line with all five colours</td><td>30 extra</td></tr>
+  </table></div>
+  <p>Your combo goes up each time you clear. It ends if you place three pieces in a row without clearing anything.</p>
+  <p>Clearing changes the music too. Each clear moves the song to its other section, and a big clear makes the whole band
+  play at full power for two bars.</p>
+</section>
+
+<section id="bubbles">
+  <h2>Bop Bubbles</h2>
+  <div class="video" data-video="bubbles"></div>
+  <div class="split">
+    <div>
+      <p>Bubbles float across the board in Blocks and Cascade. Tap one before it drifts away.</p>
+      <div class="scroll"><table>
+        <tr><th>Bubble</th><th>What it does</th></tr>
+        <tr><td><span class="dot" style="background:var(--blue)"></span>Bass Bomb</td><td>Blasts away the bottom two rows.</td></tr>
+        <tr><td><span class="dot" style="background:var(--gold)"></span>Golden Note</td><td>Doubles the points for your next clear.</td></tr>
+        <tr><td><span class="dot" style="background:var(--pink)"></span>Drum Roll</td><td>Knocks out up to eight awkward blocks.</td></tr>
+        <tr><td><span class="dot" style="background:var(--green)"></span>Time Warp</td><td>Slows the falling pieces for four bars. Cascade only.</td></tr>
+        <tr><td><span class="dot" style="background:var(--purple)"></span>Remix</td><td>Swaps your three pieces for new ones chosen to fit. Blocks only.</td></tr>
+      </table></div>
+    </div>
+    <figure><img src="../assets/guide/bubble.webp" width="480" height="853" loading="lazy" alt="A yellow Golden Note bubble floating over the Blocks board"><figcaption>A Golden Note</figcaption></figure>
+  </div>
+</section>
+
+<section id="jam">
+  <h2>Jam</h2>
+  <div class="video" data-video="jam"></div>
+  <div class="split">
+    <div>
+      <p>Jam is for making your own loops. Nothing falls and nothing ends until you want it to.</p>
+      <h3>Make your first loop</h3>
+      <ol>
+        <li>Tap <strong>Drums</strong>, then tap a few squares in the bottom two rows for kicks.</li>
+        <li>Add snares in the middle rows and hi-hats in the top three.</li>
+        <li>Tap <strong>Bass</strong> and add two or three notes.</li>
+        <li>Tap <strong>Lead</strong> and drag across the board to draw a tune.</li>
+        <li>Tap <strong>Save loop</strong> at the top when you like it.</li>
+      </ol>
+    </div>
+    <figure><img src="../assets/guide/jam.webp" width="480" height="853" loading="lazy" alt="Jam: a painted loop, with instruments, Sound, Note, Undo and Clear buttons under the board"><figcaption>Jam in the next update</figcaption></figure>
+  </div>
+  <p class="note"><strong>Save before you leave.</strong> Tapping Menu goes straight back to the title screen without
+  saving your loop.</p>
+
+  <h3>Add, change and remove notes</h3>
+  <ul>
+    <li><strong>Add:</strong> tap a square, or drag to draw several.</li>
+    <li><strong>Remove:</strong> tap a note using the same instrument, sound and note style. Keep dragging to rub out more.</li>
+    <li><strong>Change:</strong> pick something else and tap the note to replace it.</li>
+    <li><strong>Undo</strong> takes back your last change, up to 30 of them. <strong>Clear</strong> empties the page you're on;
+      tap it twice.</li>
+  </ul>
+
+  <h3>Sounds and note styles</h3>
+  <p>Each instrument has three sounds. Notes can be Short, Normal or Held. In version 0.7 these are small buttons under
+  the instruments. In the next update, tap <strong>Sound</strong> or <strong>Note</strong> to see big buttons for each choice.</p>
+  <ul>
+    <li><strong>Slide</strong> <span class="tag next">Next update</span> Drag across the board and one note glides along your
+      line. Drums can't slide.</li>
+    <li><strong>Roll x2</strong> and <strong>Stab x2</strong> <span class="tag next">Next update</span> Each square plays two quick
+      hits: a roll on drums, a stab on everything else. Drum rolls side by side build up louder. x3 and x4 are
+      <span class="tag pro">Pro</span></li>
+  </ul>
+
+  <h3>Make the loop longer</h3>
+  <p>Use <strong>Bars</strong> above the board to choose 1 or 2 bars. 4 bars is <span class="tag pro">Pro</span>. Each bar is
+  its own page. A new page starts as a copy, so it sounds the same until you change it.</p>
+  <p>Tap a page number, or swipe the strip above the board, to turn the page. Turn on <strong>Follow</strong> to have the pages
+  turn with the music.</p>
+
+  <h3>Change the song or the band</h3>
+  <p>Tap the song name at the top to pick another song. To turn the backing drums or chords off, tap pause and use the
+  <strong>Backing band</strong> switches. The backing drums also stop by themselves while you have drum notes of your own.</p>
+
+  <h3>Tempo and Shape <span class="tag next">Next update</span></h3>
+  <ul>
+    <li><strong>Tempo:</strong> tap the BPM button and choose 80, 100 or 120. It changes on the next bar. Any tempo from 60 to
+      160 is <span class="tag pro">Pro</span></li>
+    <li><strong>Shape:</strong> pick an instrument, then Clean, Dirty, Big room, Echo or Lo-fi. The sliders for fine-tuning are
+      <span class="tag pro">Pro</span></li>
+  </ul>
+  <div class="pair">
+    <figure><img src="../assets/guide/note.webp" width="480" height="853" loading="lazy" alt="The Note pop-up: Short, Normal, Held, Slide, and Stab x2, x3 and x4"><figcaption>Note styles</figcaption></figure>
+    <figure><img src="../assets/guide/shape.webp" width="480" height="853" loading="lazy" alt="The Sound shaper: five presets, with fine-tuning sliders below"><figcaption>Shape</figcaption></figure>
+  </div>
+</section>
+
+<section id="song">
+  <h2>Build a whole song <span class="tag next">Next update</span></h2>
+  <div class="video" data-video="song"></div>
+  <p>Your loop is the first part of a song, called the Verse. Add a Chorus and you can switch between them.</p>
+  <ol>
+    <li>Make a loop you like.</li>
+    <li>Tap <strong>+ Add</strong> at the bottom and choose <strong>Chorus</strong>. It starts empty, as long as your Verse.</li>
+    <li>Paint the Chorus so it sounds different. Try more drums or a higher tune.</li>
+    <li>Tap <strong>+ Add</strong> again to repeat a part, such as Verse, Chorus, Verse, Chorus.</li>
+    <li>Tap <strong>Save song</strong> at the top. It records the song once, from the start.</li>
+  </ol>
+  <p>The blocks along the bottom are your song in order:</p>
+  <ul>
+    <li><strong>Tap</strong> a block to edit that part. Every copy of the part changes with it.</li>
+    <li><strong>Hold and drag</strong> a block to move it, or drop it on the bin to take it out.</li>
+    <li>Tap <strong>Song</strong> to rename or delete parts, or to play from the top.</li>
+  </ul>
+  <p>Free songs have a Verse, a Chorus and up to 8 blocks. Intro, Bridge, Drop, Outro and up to 24 blocks are
+  <span class="tag pro">Pro</span></p>
+  <div class="pair">
+    <figure><img src="../assets/guide/song.webp" width="480" height="853" loading="lazy" alt="Jam with a song of four blocks along the bottom: Verse, Chorus, Verse, Chorus"><figcaption>Your song, along the bottom</figcaption></figure>
+    <figure><img src="../assets/guide/builder.webp" width="480" height="853" loading="lazy" alt="The Song screen, with parts at the top and the order they play in below"><figcaption>The Song screen</figcaption></figure>
+  </div>
+</section>
+
+<section id="garden">
+  <h2>Chord Garden</h2>
+  <div class="video" data-video="garden"></div>
+  <div class="split">
+    <div>
+      <p>Grow your own chords here, then play any mode over them. To get in, tap a song name to open the song list, then
+      <strong>Grow a new one in the Chord Garden</strong>. It's also in My Songs, under Progressions.</p>
+      <ol>
+        <li>Drag a berry onto each of the four plots. Each berry is a chord, and each plot is one bar.</li>
+        <li>Choose <strong>Bright</strong> for a happy sound or <strong>Moody</strong> for a darker one.</li>
+        <li>Use the arrows to change the key and the drum groove.</li>
+        <li>Give it a name, then tap <strong>Save &amp; Jam</strong>.</li>
+      </ol>
+      <p>You can keep eight at a time.</p>
+    </div>
+    <figure><img src="../assets/guide/garden.webp" width="480" height="853" loading="lazy" alt="The Chord Garden: four planted berries, the berries you can use, and three hidden ones"><figcaption>The Chord Garden</figcaption></figure>
+  </div>
+  <h3>Find the hidden berries</h3>
+  <p>The <strong>?</strong> berries are chords you haven't found yet. Tap one to see how close you are. Each goal gives you one
+  Bright berry and one Moody berry:</p>
+  <ul>
+    <li>Finish a round of Blocks or Cascade using chords you grew.</li>
+    <li>Clear 200 lines in Blocks or Cascade.</li>
+    <li>Catch 12 Golden Notes.</li>
+  </ul>
+</section>
+
+<section id="saving">
+  <h2>Save and share</h2>
+  <div class="video" data-video="saving"></div>
+  <div class="split">
+    <div>
+      <h3>Save a round</h3>
+      <p>When a song ends, press play to hear it, then tap <strong>Save My Song</strong>. The button turns into
+      <strong>Share</strong> when it's done. You can start another round while it saves.</p>
+      <h3>Save a loop</h3>
+      <p>In Jam, tap <strong>Save loop</strong>. It waits for the first bar and records four bars. You can't change notes until
+      it finishes.</p>
+      <h3>Keep going in Jam</h3>
+      <p>Tap <strong>Keep jamming</strong> on the end screen to turn your board into a loop. You can also pause a round and tap
+      <strong>Jam on this</strong>, which ends the round.</p>
+    </div>
+    <figure><img src="../assets/guide/end.webp" width="480" height="853" loading="lazy" alt="The Song Complete screen: play button, Save My Song, Home, Keep jamming and Play Again"><figcaption>When a song ends</figcaption></figure>
+  </div>
+  <h3>My Songs</h3>
+  <p>Find everything you've saved under <strong>My Songs</strong> on the title screen. Tap a song to play it. You can share it,
+  rename it with the pencil, or delete it. <strong>Jam on it</strong> opens it in Jam again.</p>
+  <h3>Your files</h3>
+  <p>Each song is saved as two files: audio (.m4a) to listen to, and MIDI (.mid) to open in a music app such as GarageBand or a
+  DAW. Copies go in <strong>Downloads/JamBerry Bop</strong> on your phone.</p>
+  <p>Your songs belong to you. See <a href="../#your-songs">what you can do with them</a>.</p>
+</section>
+
+<section id="together">
+  <h2>Jam together</h2>
+  <div class="video" data-video="together"></div>
+  <div class="split">
+    <div>
+      <p>Two people can make one loop together online. In Jam, tap <strong>Together</strong>.</p>
+      <h3>With a friend</h3>
+      <ol>
+        <li>One of you taps <strong>Make a room</strong> and gets a 4-letter code. Their loop comes along.</li>
+        <li>The other taps <strong>Together</strong>, types the code and taps <strong>Join</strong>.</li>
+      </ol>
+      <h3>With someone new</h3>
+      <p>Tap <strong>Find a partner</strong>. You'll start on an empty board together.</p>
+    </div>
+    <figure><img src="../assets/guide/together.webp" width="480" height="853" loading="lazy" alt="The Jam together screen: Find a partner, Make a room, and a box to type a friend's code"><figcaption>Jam together</figcaption></figure>
+  </div>
+  <h3>While you jam</h3>
+  <ul>
+    <li>One of you is Pink and the other is Blue. You never see each other's real name, and there's no chat. Send emojis
+      instead.</li>
+    <li>Either of you can change the song. It switches on the next bar.</li>
+    <li>To clear the board, you both have to tap <strong>Clear</strong> within 5 seconds.</li>
+    <li>You can each save the loop on your own phone.</li>
+    <li>Pause, Undo, extra pages, tempo and song parts are only for solo jams.</li>
+    <li>If your partner leaves, the loop is yours to keep working on.</li>
+  </ul>
+  <h3>If something feels wrong</h3>
+  <p>Tap your partner's name, then <strong>Block</strong> or <strong>Report</strong>. Both end the jam, and you won't be paired
+  with them again. They aren't told.</p>
+</section>
+
+<section id="grownups">
+  <h2>For grown-ups</h2>
+  <p>For players under 13, online jams are off until you turn them on.</p>
+  <ol>
+    <li>On the title screen, tap the gear, then <strong>Online jams</strong>.</li>
+    <li>Answer the maths question and choose a 4-digit PIN.</li>
+    <li>Pick <strong>Off</strong>, <strong>Friends' rooms only</strong> or <strong>Friends and random partners</strong>.</li>
+  </ol>
+  <p>Players can't send words, pictures or contact details in an online jam. A short safety reminder appears before each one
+  for under-13s.</p>
+  <p><strong>Forgot the PIN?</strong> Tap <strong>Forgot PIN?</strong> and answer a harder question to choose a new one. Online
+  jams switch off until you choose again.</p>
+  <p>Players under 13 only see child-safe ads that aren't personalised. The <a href="../privacy/">privacy policy</a> explains
+  what the game does and doesn't collect.</p>
+</section>
+
+<section id="settings">
+  <h2>Settings, ads and tips</h2>
+  <ul>
+    <li><strong>Gear:</strong> volume, vibration and <strong>Forget me online</strong>, which deletes your online jam ID from our
+      server and your phone.</li>
+    <li><strong>Speaker:</strong> mutes the title screen. Your games still play sound.</li>
+    <li><strong>Heart:</strong> the tip jar.</li>
+  </ul>
+  <h3>Ads</h3>
+  <p>A full-screen ad can appear between rounds of Blocks and Cascade, and My Songs has a small banner. There are no ads in
+  Jam.</p>
+  <h3>Tips</h3>
+  <p>Any tip turns ads off for good. You pay once, and Google Play remembers it for your account.</p>
+  <ul>
+    <li><strong>Small tip:</strong> a supporter heart on the title screen.</li>
+    <li><strong>Big tip:</strong> the heart, plus glitter blocks.</li>
+    <li><strong>Huge tip:</strong> all of that, plus title screen colours and a star your jam partner can see if you turn it on.
+      The star isn't available to players under 13.</li>
+  </ul>
+</section>
+
+<section id="help">
+  <h2>Help</h2>
+  <details><summary>I can't hear anything</summary>
+    <p>Turn up your phone's media volume, then check the volume under the gear on the title screen. If only the title screen is
+    silent, tap the speaker at the top.</p></details>
+  <details><summary>My game ended, but a piece would have fit if I'd turned it</summary>
+    <p>Blocks only checks each piece the way it's turned now. Turn your pieces before the board gets too full.</p></details>
+  <details><summary>I can't add or change notes in Jam</summary>
+    <p>If your loop or song is being saved, wait for it to finish, or tap the button at the top again while it's recording to
+    cancel.</p></details>
+  <details><summary>The backing drums disappeared</summary>
+    <p>They stop while you have drum notes on the board. Remove your drum notes to bring them back. If they're still missing,
+    pause and check the Backing band switches.</p></details>
+  <details><summary>My loop is gone</summary>
+    <p>A loop that wasn't saved is lost when you go back to the menu. If you saved it, open My Songs and tap Jam on it.</p></details>
+  <details><summary>A song has no Jam on it button</summary>
+    <p>It was saved with an early version of the game that didn't keep the board. You can still play and share it.</p></details>
+  <details><summary>The audio stops, but my song was longer</summary>
+    <p>Audio from a round stops at 8 minutes. The MIDI file has the whole song.</p></details>
+  <details><summary>My friend can't join my room</summary>
+    <p>Check that you're both online and using the same version of the game, and that your room is still open on your screen.
+    Then check the four letters.</p></details>
+  <details><summary>Find a partner doesn't work</summary>
+    <p>There may be nobody else looking right now, so try a room with a friend. For players under 13, a grown-up may need to
+    <a href="#grownups">turn it on</a>. Random jams are also paused for a while for players who've been reported several times.</p></details>
+  <details><summary>I tipped, but I still see ads</summary>
+    <p>Check that you're signed in to Google Play with the account you tipped from, then close the game and open it again. If you
+    paid with a method that takes time, ads stop once the payment goes through.</p></details>
+  <details><summary>Will I lose my songs if I uninstall the game?</summary>
+    <p>My Songs, your scores and your chords are deleted with the game. Before you uninstall, share your songs somewhere safe or
+    check that the copies are in Downloads/JamBerry Bop.</p></details>
+  <p>Still stuck? <a href="mailto:ty.psn.user@gmail.com?subject=JamBerry%20Bop%20help">Email us</a> and tell us your phone model
+  and what happened. If you're under 13, ask a grown-up to write.</p>
+</section>
+</main>
+</div>
+
+<footer class="wrap">
+  <nav><a href="../">Home</a> <a href="../privacy/">Privacy policy</a> <a href="mailto:ty.psn.user@gmail.com">Contact</a></nav>
+  <p>© 2026 JamBerry Bop. Text font: Fredoka (<a href="../assets/OFL.txt">SIL Open Font License</a>).</p>
+</footer>
+
+<script>
+  // Tutorial videos. Paste a YouTube video ID ("dQw4w9WgXcQ") or a path to an .mp4 ("../assets/guide/blocks.mp4")
+  // and a Watch button appears in that section. Sections left as "" show nothing.
+  // Nothing loads from YouTube until someone taps Watch.
+  const VIDEOS = {
+    start: "",
+    music: "",
+    blocks: "",
+    cascade: "",
+    bubbles: "",
+    jam: "",
+    song: "",
+    garden: "",
+    saving: "",
+    together: ""
+  };
+  document.querySelectorAll(".video").forEach(box => {
+    const src = VIDEOS[box.dataset.video];
+    if (!src) return;
+    const title = box.closest("section").querySelector("h2").firstChild.textContent.trim();
+    const button = document.createElement("button");
+    button.className = "watch";
+    button.textContent = "▶ Watch: " + title;
+    button.onclick = () => {
+      const file = src.endsWith(".mp4");
+      const player = document.createElement(file ? "video" : "iframe");
+      player.className = "player";
+      player.title = title;
+      if (file) { player.controls = player.autoplay = player.playsInline = true; }
+      else { player.allow = "autoplay; encrypted-media; fullscreen"; player.referrerPolicy = "strict-origin-when-cross-origin"; }
+      player.src = file ? src : "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(src) + "?autoplay=1&rel=0";
+      button.replaceWith(player);
+    };
+    box.append(button);
+  });
+</script>
+</body>
+</html>
